@@ -1,0 +1,62 @@
+services:
+  namenode:
+    image: apache/hadoop:3.5.0
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - "127.0.0.1:9870:9870"
+    volumes:
+      - ./config/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - namenode_data:/data/namenode
+
+  datanode:
+    image: apache/hadoop:3.5.0
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    depends_on:
+      - namenode
+    volumes:
+      - ./config/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - datanode_data:/data/datanode
+
+  spark-master:
+    image: spark:4.2.1-python3
+    hostname: spark-master
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      HADOOP_CONF_DIR: /opt/hadoop-conf
+    volumes:
+      - ./src:/app
+      - ./config/hadoop:/opt/hadoop-conf:ro
+
+  spark-worker:
+    image: spark:4.2.1-python3
+    hostname: spark-worker
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+    depends_on:
+      - spark-master
+    environment:
+      SPARK_WORKER_CORES: 4
+      SPARK_WORKER_MEMORY: 4g
+      HADOOP_CONF_DIR: /opt/hadoop-conf
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - ./src:/app
+      - ./config/hadoop:/opt/hadoop-conf:ro
+
+volumes:
+  namenode_data:
+  datanode_data:
+
