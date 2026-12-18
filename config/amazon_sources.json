@@ -1,0 +1,38 @@
+[
+  {
+    "category": "Electronics",
+    "filename": "Electronics.json.gz",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFiles/Electronics.json.gz",
+    "size_bytes": 3280683083
+  },
+  {
+    "category": "Electronics",
+    "filename": "meta_Electronics.json.gz",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/metaFiles2/meta_Electronics.json.gz",
+    "size_bytes": 1203099839
+  },
+  {
+    "category": "Home and Kitchen",
+    "filename": "Home_and_Kitchen.json.gz",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFiles/Home_and_Kitchen.json.gz",
+    "size_bytes": 2702661692
+  },
+  {
+    "category": "Home and Kitchen",
+    "filename": "meta_Home_and_Kitchen.json.gz",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/metaFiles2/meta_Home_and_Kitchen.json.gz",
+    "size_bytes": 1765708097
+  },
+  {
+    "category": "Sports and Outdoors",
+    "filename": "Sports_and_Outdoors.json.gz",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/categoryFiles/Sports_and_Outdoors.json.gz",
+    "size_bytes": 1663674998
+  },
+  {
+    "category": "Sports and Outdoors",
+    "filename": "meta_Sports_and_Outdoors.json.gz",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/metaFiles2/meta_Sports_and_Outdoors.json.gz",
+    "size_bytes": 523414200
+  }
+]
